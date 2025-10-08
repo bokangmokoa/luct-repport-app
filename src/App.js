@@ -73,10 +73,9 @@ const AppContent = () => {
 
   return (
     <>
-      {user && <Header />}
+      {user && <Header role={user.role} />}
       <div className="d-flex">
-        {user && <Sidebar role={user.role} />}
-        <main className={user ? "main-content" : ""}>
+        <main className="main-content">
           <Routes>
             {/* Public Routes */}
             <Route path="/login" element={<Login />} />

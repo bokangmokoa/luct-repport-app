@@ -35,19 +35,19 @@ body {
    LAYOUT & CONTAINERS
    ======================================== */
 
-/* Main content area — offset for sidebar */
+/* Main content area */
 .main-content {
-  margin-left: var(--sidebar-width);
   padding: 2rem;
+  padding-top: calc(var(--header-height) + 2rem);
   min-height: calc(100vh - var(--header-height));
   transition: var(--transition);
 }
 
-/* Small screens: hide sidebar offset */
+/* Small screens */
 @media (max-width: 992px) {
   .main-content {
-    margin-left: 0;
     padding: 1.5rem;
+    padding-top: calc(var(--header-height) + 1.5rem);
   }
 }
 
@@ -82,57 +82,7 @@ header .btn-outline-light:hover {
   border-color: white;
 }
 
-/* ========================================
-   SIDEBAR STYLING
-   ======================================== */
 
-.sidebar {
-  width: var(--sidebar-width);
-  height: 100vh;
-  position: fixed;
-  top: var(--header-height);
-  left: 0;
-  background: white;
-  box-shadow: 2px 0 10px rgba(0, 0, 0, 0.05);
-  padding: 1.5rem;
-  z-index: 999;
-  overflow-y: auto;
-  transition: var(--transition);
-}
-
-.sidebar h5 {
-  font-weight: 600;
-  color: var(--primary);
-  margin-bottom: 1.5rem;
-  padding-bottom: 0.5rem;
-  border-bottom: 2px solid var(--light);
-}
-
-.sidebar .nav-link {
-  padding: 0.75rem 1rem;
-  border-radius: 6px;
-  margin-bottom: 0.25rem;
-  font-weight: 500;
-  color: var(--dark);
-  transition: var(--transition);
-}
-
-.sidebar .nav-link:hover,
-.sidebar .nav-link.active {
-  background-color: rgba(26, 95, 180, 0.08);
-  color: var(--primary);
-  transform: translateX(4px);
-}
-
-.sidebar .nav-link.active {
-  background-color: rgba(26, 95, 180, 0.15);
-  font-weight: 600;
-}
-
-/* Collapsed sidebar for mobile */
-.sidebar.collapsed {
-  transform: translateX(-100%);
-}
 
 /* ========================================
    CARD STYLING
@@ -320,21 +270,6 @@ footer {
    ======================================== */
 
 @media (max-width: 992px) {
-  .sidebar {
-    transform: translateX(-100%);
-    top: 0;
-    height: 100vh;
-    z-index: 1050;
-  }
-
-  .sidebar.show {
-    transform: translateX(0);
-  }
-
-  .main-content {
-    margin-left: 0;
-  }
-
   .hamburger-btn {
     display: block;
     background: none;
@@ -460,7 +395,6 @@ footer {
 @media print {
 
   header,
-  .sidebar,
   footer,
   .btn,
   .form-control {

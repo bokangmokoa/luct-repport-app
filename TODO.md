@@ -1,0 +1,3 @@
+- [x] Center the login form in Login.js
+- [x] Make the heading black in Card.js
+- [x] Remove sidebar and move navigation to header
