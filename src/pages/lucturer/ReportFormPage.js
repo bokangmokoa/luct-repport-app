@@ -34,14 +34,14 @@ const ReportFormPage = () => {
             alert('Please fill all required fields.');
             return;
         }
-        alert('✅ Report submitted successfully!');
+        alert('Report submitted successfully!');
         console.log('Submitted Report:', formData);
         // Later: await reportService.submitReport(formData);
     };
 
     return (
         <main className="main-content">
-            <h2 className="mb-4">📝 Submit Lecture Report</h2>
+            <h2 className="mb-4">Submit Lecture Report</h2>
             <Card title="Lecture Report Form">
                 <form onSubmit={handleSubmit}>
                     <div className="row">

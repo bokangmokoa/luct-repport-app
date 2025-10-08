@@ -19,7 +19,7 @@ const ReportsPage = () => {
     return (
         <main className="main-content">
             <div className="d-flex justify-content-between align-items-center mb-4">
-                <h2>📊 Submitted Reports</h2>
+                <h2>Submitted Reports</h2>
                 <Link to="/lecturer/report-form">
                     <Button variant="success">+ New Report</Button>
                 </Link>

@@ -4,7 +4,7 @@ import Card from '../../components/ui/Card';
 const MonitoringPage = () => {
     return (
         <main className="main-content">
-            <h2 className="mb-4">📈 Attendance Monitoring</h2>
+            <h2 className="mb-4">Attendance Monitoring</h2>
             <div className="row g-4">
                 <div className="col-md-6">
                     <Card title="Weekly Attendance Trend">

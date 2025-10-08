@@ -10,7 +10,7 @@ const MonitoringPage = () => {
 
     return (
         <main className="main-content">
-            <h2 className="mb-4">📊 My Attendance</h2>
+            <h2 className="mb-4">My Attendance</h2>
             <div className="row g-4">
                 {attendanceData.map((item, i) => (
                     <div className="col-md-4" key={i}>

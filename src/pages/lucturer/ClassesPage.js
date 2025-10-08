@@ -41,7 +41,7 @@ const ClassesPage = () => {
 
     return (
         <main className="main-content">
-            <h2 className="mb-4">📚 My Classes</h2>
+            <h2 className="mb-4">My Classes</h2>
             <div className="row g-4">
                 {classes.map(cls => (
                     <div className="col-md-6 col-lg-4" key={cls.id}>
