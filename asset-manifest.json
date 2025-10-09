@@ -1,0 +1,13 @@
+{
+  "files": {
+    "main.css": "/luct-repport-app/static/css/main.3b71cc2a.css",
+    "main.js": "/luct-repport-app/static/js/main.469444ef.js",
+    "index.html": "/luct-repport-app/index.html",
+    "main.3b71cc2a.css.map": "/luct-repport-app/static/css/main.3b71cc2a.css.map",
+    "main.469444ef.js.map": "/luct-repport-app/static/js/main.469444ef.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.3b71cc2a.css",
+    "static/js/main.469444ef.js"
+  ]
+}
