@@ -2,9 +2,11 @@ import React, { useState } from 'react';
 import Card from '../../components/ui/Card';
 import Button from '../../components/ui/Button';
 import InputField from '../../components/ui/InputField';
+import SearchBar from '../../components/common/SearchBar';
 
 const CoursesPage = () => {
     const [newCourse, setNewCourse] = useState({ name: '', code: '', module: '' });
+    const [searchTerm, setSearchTerm] = useState('');
 
     const handleChange = (e) => {
         setNewCourse({ ...newCourse, [e.target.name]: e.target.value });
@@ -24,9 +26,16 @@ const CoursesPage = () => {
         { name: 'Database Systems', code: 'DB201', module: 'Backend' },
     ];
 
+    const filteredCourses = sampleCourses.filter(c =>
+        c.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
+        c.code.toLowerCase().includes(searchTerm.toLowerCase()) ||
+        c.module.toLowerCase().includes(searchTerm.toLowerCase())
+    );
+
     return (
         <main className="main-content">
             <h2 className="mb-4">📚 Manage Courses & Modules</h2>
+            <SearchBar onSearch={setSearchTerm} />
             <div className="row">
                 <div className="col-lg-5">
                     <Card title="Add New Course">
@@ -68,7 +77,7 @@ const CoursesPage = () => {
                                 </tr>
                             </thead>
                             <tbody>
-                                {sampleCourses.map((c, i) => (
+                                {filteredCourses.map((c, i) => (
                                     <tr key={i}>
                                         <td>{c.name}</td>
                                         <td>{c.code}</td>

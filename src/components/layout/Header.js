@@ -13,33 +13,33 @@ const Header = ({ role }) => {
 
     const links = {
         student: [
-            { to: "/student/dashboard", label: "📊 Dashboard", icon: "📊" },
-            { to: "/student/monitoring", label: "📈 Monitoring", icon: "📈" },
-            { to: "/student/rating", label: "⭐ Rating", icon: "⭐" },
+            { to: "/student/dashboard", label: "Dashboard" },
+            { to: "/student/monitoring", label: "Monitoring" },
+            { to: "/student/rating", label: "Rating" },
         ],
         lecturer: [
-            { to: "/lecturer/dashboard", label: "📊 Dashboard", icon: "📊" },
-            { to: "/lecturer/classes", label: "📚 Classes", icon: "📚" },
-            { to: "/lecturer/reports", label: "📋 Reports", icon: "📋" },
-            { to: "/lecturer/report-form", label: "📝 New Report", icon: "📝" },
-            { to: "/lecturer/monitoring", label: "📈 Monitoring", icon: "📈" },
-            { to: "/lecturer/rating", label: "⭐ Rating", icon: "⭐" },
+            { to: "/lecturer/dashboard", label: "Dashboard" },
+            { to: "/lecturer/classes", label: "Classes" },
+            { to: "/lecturer/reports", label: "Reports" },
+            { to: "/lecturer/report-form", label: "New Report" },
+            { to: "/lecturer/monitoring", label: "Monitoring" },
+            { to: "/lecturer/rating", label: "Rating" },
         ],
         prl: [
-            { to: "/prl/dashboard", label: "📊 Dashboard", icon: "📊" },
-            { to: "/prl/courses", label: "📚 Courses", icon: "📚" },
-            { to: "/prl/reports", label: "📋 Reports", icon: "📋" },
-            { to: "/prl/monitoring", label: "📈 Monitoring", icon: "📈" },
-            { to: "/prl/rating", label: "⭐ Rating", icon: "⭐" },
+            { to: "/prl/dashboard", label: "Dashboard" },
+            { to: "/prl/courses", label: "Courses" },
+            { to: "/prl/reports", label: "Reports" },
+            { to: "/prl/monitoring", label: "Monitoring" },
+            { to: "/prl/rating", label: "Rating" },
         ],
         pl: [
-            { to: "/pl/dashboard", label: "📊 Dashboard", icon: "📊" },
-            { to: "/pl/courses", label: "📚 Courses", icon: "📚" },
-            { to: "/pl/reports", label: "📋 Reports", icon: "📋" },
-            { to: "/pl/monitoring", label: "📈 Monitoring", icon: "📈" },
-            { to: "/pl/classes", label: "👥 Classes", icon: "👥" },
-            { to: "/pl/lectures", label: "🎓 Lectures", icon: "🎓" },
-            { to: "/pl/rating", label: "⭐ Rating", icon: "⭐" },
+            { to: "/pl/dashboard", label: "Dashboard" },
+            { to: "/pl/courses", label: "Courses" },
+            { to: "/pl/reports", label: "Reports" },
+            { to: "/pl/monitoring", label: "Monitoring" },
+            { to: "/pl/classes", label: "Classes" },
+            { to: "/pl/lectures", label: "Lectures" },
+            { to: "/pl/rating", label: "Rating" },
         ],
     };
 
@@ -77,7 +77,7 @@ const Header = ({ role }) => {
                                         className={`nav-link ${isActive ? 'active' : ''}`}
                                         to={link.to}
                                     >
-                                        {link.icon} {link.label}
+                                        {link.label}
                                     </Link>
                                 );
                             })}

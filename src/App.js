@@ -2,7 +2,6 @@ import React from 'react';
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 import { AuthProvider, useAuth } from './context/AuthContext';
 import Header from './components/layout/Header';
-import Sidebar from './components/layout/Sidebar';
 import Footer from './components/layout/Footer';
 
 // Auth Pages
@@ -137,6 +136,14 @@ const AppContent = () => {
             />
             <Route
               path="/lecturer/report-form"
+              element={
+                <ProtectedRoute allowedRoles={['lecturer']}>
+                  <LecturerReportFormPage />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/lecturer/report-form/edit/:id"
               element={
                 <ProtectedRoute allowedRoles={['lecturer']}>
                   <LecturerReportFormPage />

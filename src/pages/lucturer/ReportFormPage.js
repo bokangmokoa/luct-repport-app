@@ -1,9 +1,14 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
+import { useParams } from 'react-router-dom';
 import Card from '../../components/ui/Card';
 import InputField from '../../components/ui/InputField';
 import Button from '../../components/ui/Button';
+import { submitReport, updateReport, getReportById } from '../../services/reportService';
 
 const ReportFormPage = () => {
+    const { id } = useParams();
+    const isEditing = !!id;
+    const [loading, setLoading] = useState(isEditing);
     const [formData, setFormData] = useState({
         faculty: 'Faculty of ICT',
         className: '',
@@ -21,6 +26,54 @@ const ReportFormPage = () => {
         recommendations: '',
     });
 
+    // Load existing data for editing
+    useEffect(() => {
+        if (isEditing) {
+            const loadReport = async () => {
+                try {
+                    const report = await getReportById(id);
+                    if (report) {
+                        setFormData({
+                            faculty: 'Faculty of ICT',
+                            className: report.className || '',
+                            week: '',
+                            date: report.date || '',
+                            courseName: '',
+                            courseCode: '',
+                            lecturerName: report.lecturerName || 'Dr. Smith',
+                            present: report.present || '',
+                            total: report.total || 50,
+                            venue: '',
+                            time: '',
+                            topic: '',
+                            outcomes: '',
+                            recommendations: '',
+                        });
+                    }
+                } catch (error) {
+                    console.error('Error loading report:', error);
+                } finally {
+                    setLoading(false);
+                }
+            };
+            loadReport();
+        } else {
+            // Load draft from localStorage for new reports
+            const draft = localStorage.getItem('reportDraft');
+            if (draft) {
+                setFormData(JSON.parse(draft));
+            }
+        }
+    }, [id, isEditing]);
+
+    // Auto-save to localStorage
+    useEffect(() => {
+        if (!loading) {
+            const storageKey = isEditing ? `reportDraft-${id}` : 'reportDraft';
+            localStorage.setItem(storageKey, JSON.stringify(formData));
+        }
+    }, [formData, loading, isEditing, id]);
+
     const handleChange = (e) => {
         setFormData({
             ...formData,
@@ -28,21 +81,38 @@ const ReportFormPage = () => {
         });
     };
 
-    const handleSubmit = (e) => {
+    const saveDraft = () => {
+        const storageKey = isEditing ? `reportDraft-${id}` : 'reportDraft';
+        localStorage.setItem(storageKey, JSON.stringify(formData));
+        alert('Draft saved successfully!');
+    };
+
+    const handleSubmit = async (e) => {
         e.preventDefault();
         if (!formData.className || !formData.date || !formData.present) {
             alert('Please fill all required fields.');
             return;
         }
-        alert('Report submitted successfully!');
-        console.log('Submitted Report:', formData);
-        // Later: await reportService.submitReport(formData);
+        try {
+            if (isEditing) {
+                await updateReport(id, formData);
+                alert('Report updated successfully!');
+            } else {
+                await submitReport(formData);
+                alert('Report submitted successfully!');
+                localStorage.removeItem('reportDraft'); // Clear draft after successful submit
+            }
+            console.log('Submitted Report:', formData);
+        } catch (error) {
+            console.error('Error submitting report:', error);
+            alert('Error submitting report. Please try again.');
+        }
     };
 
     return (
         <main className="main-content">
             <h2 className="mb-4">Submit Lecture Report</h2>
-            <Card title="Lecture Report Form">
+            <Card title="Lecture Report Form" className="mx-auto" style={{ maxWidth: '700px' }}>
                 <form onSubmit={handleSubmit}>
                     <div className="row">
                         <div className="col-md-6">
@@ -165,7 +235,12 @@ const ReportFormPage = () => {
                         <Button type="button" variant="secondary" onClick={() => window.history.back()}>
                             Cancel
                         </Button>
-                        <Button type="submit" variant="primary">Submit Report</Button>
+                        <div>
+                            <Button type="button" variant="outline-primary" onClick={saveDraft} className="me-2">
+                                Save Draft
+                            </Button>
+                            <Button type="submit" variant="primary">{isEditing ? 'Update Report' : 'Submit Report'}</Button>
+                        </div>
                     </div>
                 </form>
             </Card>

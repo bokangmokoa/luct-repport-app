@@ -7,7 +7,18 @@ export const getReports = async () => {
     ];
 };
 
+export const getReportById = async (id) => {
+    await new Promise(resolve => setTimeout(resolve, 300));
+    const reports = await getReports();
+    return reports.find(report => report.id === parseInt(id)) || null;
+};
+
 export const submitReport = async (reportData) => {
     await new Promise(resolve => setTimeout(resolve, 300));
     return { success: true, message: 'Report submitted' };
+};
+
+export const updateReport = async (id, reportData) => {
+    await new Promise(resolve => setTimeout(resolve, 300));
+    return { success: true, message: 'Report updated' };
 };

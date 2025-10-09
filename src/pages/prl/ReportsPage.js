@@ -3,11 +3,14 @@ import Card from '../../components/ui/Card';
 import Button from '../../components/ui/Button';
 import InputField from '../../components/ui/InputField';
 import ReportTable from '../../components/common/ReportTable';
+import SearchBar from '../../components/common/SearchBar';
 import { getReports } from '../../services/reportService';
+import { exportToExcel } from '../../utils/exportToExcel';
 
 const ReportsPage = () => {
     const [reports, setReports] = useState([]);
     const [feedback, setFeedback] = useState({});
+    const [searchTerm, setSearchTerm] = useState('');
 
     useEffect(() => {
         const fetchReports = async () => {
@@ -21,6 +24,20 @@ const ReportsPage = () => {
         fetchReports();
     }, []);
 
+    const filteredReports = reports.filter(report =>
+        report.className.toLowerCase().includes(searchTerm.toLowerCase()) ||
+        report.lecturerName.toLowerCase().includes(searchTerm.toLowerCase()) ||
+        feedback[report.id]?.toLowerCase().includes(searchTerm.toLowerCase())
+    );
+
+    const handleExport = () => {
+        const dataToExport = filteredReports.map(report => ({
+            ...report,
+            feedback: feedback[report.id] || ''
+        }));
+        exportToExcel(dataToExport, 'PRL_Reports.xlsx');
+    };
+
     const handleFeedbackChange = (id, value) => {
         setFeedback(prev => ({ ...prev, [id]: value }));
     };
@@ -33,7 +50,9 @@ const ReportsPage = () => {
     return (
         <main className="main-content">
             <h2 className="mb-4">📊 Reports with Feedback</h2>
-            {reports.map(report => (
+            <SearchBar onSearch={setSearchTerm} />
+            <Button variant="info" onClick={handleExport} className="mb-3">Export to Excel</Button>
+            {filteredReports.map(report => (
                 <Card key={report.id} title={`Report: ${report.className} - ${report.date}`}>
                     <div className="row">
                         <div className="col-md-8">

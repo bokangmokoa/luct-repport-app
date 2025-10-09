@@ -99,16 +99,6 @@ const Login = () => {
                     </Button>
                 </form>
 
-                <div className="mt-3 p-3 bg-light rounded">
-                    <small className="text-muted">
-                        <strong>Demo Accounts:</strong><br />
-                        Student: any email<br />
-                        Lecturer: email with "lecturer", "prof", or "dr"<br />
-                        PRL: email with "prl" or "principal"<br />
-                        PL: email with "pl" or "leader"
-                    </small>
-                </div>
-
                 <div className="mt-3">
                     <small className="text-muted">
                         <strong>Quick Test:</strong>
