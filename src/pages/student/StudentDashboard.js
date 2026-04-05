@@ -7,12 +7,12 @@ const StudentDashboard = () => {
     return (
         <main className="main-content">
             <div className="animate-fade-in-up">
-                <h2 className="mb-4 text-primary">🎓 Student Dashboard</h2>
+                <h2 className="mb-4 text-primary">Student Dashboard</h2>
                 <p className="text-muted mb-4">Track your attendance, upcoming classes, and provide feedback</p>
 
                 <div className="row g-4">
                     <div className="col-md-4">
-                        <Card title="📊 Attendance">
+                        <Card title="Attendance">
                             <div className="text-center">
                                 <div className="mb-3">
                                     <div className="progress mb-2" style={{ height: '8px' }}>
@@ -28,7 +28,7 @@ const StudentDashboard = () => {
                         </Card>
                     </div>
                     <div className="col-md-4">
-                        <Card title="📅 Upcoming Classes">
+                        <Card title="Upcoming Classes">
                             <div className="text-center">
                                 <h3 className="text-info fs-2 fw-bold">3</h3>
                                 <p className="text-muted mb-3">classes this week</p>
@@ -50,7 +50,7 @@ const StudentDashboard = () => {
                         </Card>
                     </div>
                     <div className="col-md-4">
-                        <Card title="⭐ Feedback">
+                        <Card title="Feedback">
                             <div className="text-center">
                                 <h3 className="text-warning fs-2 fw-bold">4.2</h3>
                                 <p className="text-muted mb-3">average rating given</p>
@@ -64,19 +64,19 @@ const StudentDashboard = () => {
 
                 <div className="row g-4 mt-4">
                     <div className="col-md-6">
-                        <Card title="🚀 Quick Actions">
+                        <Card title="Quick Actions">
                             <div className="d-flex gap-3 flex-wrap">
                                 <Link to="/student/monitoring">
-                                    <Button variant="primary">📈 View Progress</Button>
+                                    <Button variant="primary">View Progress</Button>
                                 </Link>
                                 <Link to="/student/rating">
-                                    <Button variant="warning">⭐ Give Feedback</Button>
+                                    <Button variant="warning">Give Feedback</Button>
                                 </Link>
                             </div>
                         </Card>
                     </div>
                     <div className="col-md-6">
-                        <Card title="📋 Notifications">
+                        <Card title="Notifications">
                             <div className="activity-list">
                                 <div className="d-flex align-items-center mb-2">
                                     <span className="badge bg-info me-2">i</span>

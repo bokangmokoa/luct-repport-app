@@ -1,5 +1,20 @@
-// Mock function — implement real logic with SheetJS later
+import * as XLSX from 'xlsx';
+
 export const exportToExcel = (data, fileName = 'report.xlsx') => {
-    alert(`Exporting ${data.length} rows to ${fileName}`);
-    console.log('Data to export:', data);
+    if (!data || data.length === 0) {
+        alert('No data to export.');
+        return;
+    }
+
+    // Create a new workbook
+    const wb = XLSX.utils.book_new();
+
+    // Convert data to worksheet
+    const ws = XLSX.utils.json_to_sheet(data);
+
+    // Append worksheet to workbook
+    XLSX.utils.book_append_sheet(wb, ws, 'Reports');
+
+    // Write the file
+    XLSX.writeFile(wb, fileName);
 };

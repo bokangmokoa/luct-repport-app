@@ -24,7 +24,7 @@ const RatingPage = () => {
 
     return (
         <main className="main-content">
-            <h2 className="mb-4">⭐ Rate Your Lecturer</h2>
+            <h2 className="mb-4">Rate Your Lecturer</h2>
             <Card title="Lecturer Feedback">
                 <form onSubmit={handleSubmit}>
                     <div className="mb-4">
@@ -38,7 +38,7 @@ const RatingPage = () => {
                                     onClick={() => handleRating(star)}
                                     style={{ width: '50px', height: '50px' }}
                                 >
-                                    ★
+                                    {star}
                                 </button>
                             ))}
                         </div>
